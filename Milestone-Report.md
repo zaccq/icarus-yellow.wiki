@@ -34,30 +34,17 @@ Please see the following 5 Key Performance Indicators which will assist in measu
 
 ### 2.3 System overview
 
-* Block diagram(s)*
+#### 2.3.1 Block Diagram
 
-```mermaid
-graph TD
-    Base([Base Start]) --> BA(Scan)
-    BA --> |Correct UUID| BB(Connect)
-    BB --> BC(Discover)
-    BC --> |GATT Attrs found| BD(Subscribe)
-    BD --> BE(Wait for messages)
-    BE --> |Msg Recv| BF(Relay data</br> to PC)
-    BF --> BE
-    B_DC([Mobile Conn Lost]) --> BA(Scan)
+![Project Block Diagram](https://user-images.githubusercontent.com/30488306/169282360-1d5e3b10-90e9-4334-ab08-675c40ed3049.png)
 
-    Mobile([Mobile Start]) --> |Device found| MA(Init Sensors)
-    M_DC([Base Conn Lost]) --> MB(Advertise)
-    MA --> MB
-    MB --> |Conn req| MC(Connect)
-    MC --> |Notify Req| MD(Enable Notifications)
-    MD --> ME(Wait for sensor data)
-    ME --> |Sensor data| MF(Notify base)
-    MF --> ME
-```
+#### 3.2.2 Top Level Flowcharts
+
+![Top Level Flowchart](https://user-images.githubusercontent.com/30488306/169280861-79a232f2-95d1-4707-87ed-4df90f83be13.png)
 
 ### 2.4 Sensor Integration
+
+This project uses primarily the MPU9250 IMU that is onboard the Thingy:52 which uses a 400 kbaud I2C bus to communicate with the nrf52832 SoC. If it is deemed likely to be beneficial, the onboard LPS22 temperature/pressure sensor and LIS2DH low power accelerometer may also be used. Both of these sensors share the bus with the MPU9250. All sensors include onboard ADCs and all resulting values are stored as signed 16-bit integers that require further processing to give useful values. In the case of the LPS22 and LIS2DH, this processing may be performed automatically by the Zephyr libraries.
 
 ### 2.5 Communications
 
@@ -69,35 +56,7 @@ The central node will connect to a computer via serial port which, allowing for 
 
 The computer will then connect to the tago.io dashboard via the internet using HTTPS.
 
-```mermaid
-sequenceDiagram
-    participant Mobile
-    participant Base
-    participant PC
-    participant Dashboard
-
-    loop Connection
-        Mobile ->> Base: Advertisement
-        Base ->> Mobile: Scan Request
-        Mobile ->> Base: EIR Response
-        Base ->> Mobile: Connection Request
-        Mobile ->> Base: Connection Accept
-    end
-
-    loop Discovery
-        Base ->> Mobile: Discovery request
-        Mobile ->> Base: Discovery response
-        Base ->> Mobile: Notification Subscribe
-        Mobile ->> Base: Notification Accept
-    end
-
-    loop Main
-        Mobile ->> Base: IMU readings notification
-        Base ->> PC: IMU readings
-        PC ->> Dashboard: IMU readings
-        PC ->> Dashboard: Activity Classification
-    end
-```
+![pmd](https://user-images.githubusercontent.com/30488306/169281838-43e74cb8-d763-4fac-a260-6999905f964f.png)
 
 ### 2.6 Algorithms
 
