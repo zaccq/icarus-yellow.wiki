@@ -9,7 +9,8 @@ Matthew will be working on the Machine Learning and Web Dashboard aspect of the 
 
 Zachary will be working on the embedded codebase and PC interfacing aspects of the activity monitor project. He will develop/integrate drivers for embedded hardware, implement bluetooth and serial connectivity, as well as a python script to enable PC interfacing. He will also work on other aspects of the project as required.
 
-* Team Photo*
+![IMG_3326](https://user-images.githubusercontent.com/102290667/169431100-02b0771b-328c-46b9-8cec-de002f2d0b5c.jpg)
+
 
 ## 2 Project Overview/Scenario
 
