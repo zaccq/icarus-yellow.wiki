@@ -16,7 +16,7 @@ The reason for this choice of parameters is that a data frame is unlikely to lin
 - Inability to use timeseries data that contain more information for better classification.
 - Ocasional bounce issues when transtioning between states. 
 
-The KNN training dataset can distinguish sitting, standing, walking, jogging, and rolling (stop drop and roll style). Each activity had to have two data points recorded due to the fact that a thingy:52 can be put on one's pocket in one of four main orientations. The classifications that are produced by the algorithm are sent to the dashboard.
+The current KNN training dataset can distinguish sitting, standing, walking, jogging, and rolling (stop drop and roll style), and could probably classify sitting-to-standing and standing-to-sitting transitions, lying on one's side, running, and side-stepping without too much modification. Each activity had to have two data points recorded due to the fact that a thingy:52 can be put on one's pocket in one of four main orientations.
 
 ## Dashboard
 The dashboard is able to display all of the parameters directly used for classification as well as the classifications themselves in real time. (with a second or so of delay)
